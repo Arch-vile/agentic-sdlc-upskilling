@@ -1,7 +1,7 @@
 ---
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:30:58+00:00"
+  at: "2026-12-16T12:34:22+00:00"
 verified: []
 ---
 
@@ -10,6 +10,16 @@ verified: []
 This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
 
 Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-16: Spec approvals through pull requests
+
+**What:** After approving a spec, `review-spec` commits the move to `spec/` on a `spec/<path>` branch and opens a pull request titled `Approve spec: <title>`. It never pushes an approval to the default branch.
+
+**Why:** The approval flow did not say how an approved spec reaches the default branch. We want the team to see each approval and merge it deliberately.
+
+**Effect on how we work:** An approved spec governs implementation once its pull request is merged.
+
+**Files:** `.agents/skills/review-spec/SKILL.md`, `README.md`, `HARNESS-CHANGELOG.md`
 
 ## 2026-12-16: Reviews scaled to the spec's scope
 
