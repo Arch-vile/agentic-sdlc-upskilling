@@ -2,7 +2,9 @@
 generated:
   by: "claude-code/claude-opus-5-5"
   at: "2026-12-16T12:30:26+00:00"
-verified: []
+verified:
+  - by: "human:neea.laakso"
+    at: "2026-12-16T12:32:30+00:00"
 ---
 
 # Watched filter for recommendations
