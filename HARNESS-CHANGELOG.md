@@ -1,7 +1,7 @@
 ---
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:12:32+00:00"
+  at: "2026-12-16T12:13:25+00:00"
 verified: []
 ---
 
@@ -35,7 +35,7 @@ Add an entry in the same change that modifies the harness. Newest entries go fir
 
 **What:** A new `review-spec` skill that reviews a draft spec and reports findings as blocking, should fix or note. If the same session wrote the spec, the review runs in a fresh-context subagent.
 
-**Why:** Our first spec ([watched filter](spec/watched-filter/spec.md)) had no step between drafting and human verification. The writer cannot see its own assumptions. The first review found three blocking gaps the writer had missed or left implicit: no data source, an ambiguous constraint and an undefined "watched to the end".
+**Why:** Our first spec (watched filter) had no step between drafting and human verification. The writer cannot see its own assumptions. The first review found three blocking gaps the writer had missed or left implicit: no data source, an ambiguous constraint and an undefined "watched to the end".
 
 **Effect on how we work:** Specs now go through write → agent review → fix or decide → human verification. The reviewer never edits the spec or records verification; only a human adds a `verified` entry.
 
