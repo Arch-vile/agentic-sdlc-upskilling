@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:34:22+00:00"
+  by: "pi/gpt-6.2-sol"
+  at: "2026-12-16T12:47:25+00:00"
 verified: []
 ---
 
@@ -10,6 +10,16 @@ verified: []
 This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
 
 Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-16: Shared draft queue and independent approval
+
+**What:** `write-spec` publishes a draft submission PR, and `review-spec` takes its queue from `spec-drafts/` on the remote default branch. A separate approval PR records explicit sign-off from a human who did not author the reviewed draft.
+
+**Why:** A local draft commit was not a reliable handoff. Publishing the draft separately makes it discoverable without treating submission as approval.
+
+**Effect on how we work:** Merge the submission to queue the draft, then ask a teammate to review it. Requested changes go back through submission. Only a merged approval PR changes the governing spec.
+
+**Files:** `.agents/skills/write-spec/SKILL.md`, `.agents/skills/review-spec/SKILL.md`, `README.md`, `HARNESS-CHANGELOG.md`
 
 ## 2026-12-16: Spec approvals through pull requests
 

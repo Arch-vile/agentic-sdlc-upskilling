@@ -1,21 +1,21 @@
 ---
 name: review-spec
-description: "List the draft specs under spec-drafts/ that await approval, review them one at a time, and move each approved spec into spec/. Use when asked to review, check, approve or verify specs."
+description: "Review submitted specs one at a time and publish independent human approvals through a pull request. Use when asked to review, check, approve or verify specs."
 generated:
-  by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:34:22+00:00"
+  by: "pi/gpt-6.2-sol"
+  at: "2026-12-16T12:47:25+00:00"
 verified: []
 ---
 
 # Review and approve specs
 
-Drafts live under `spec-drafts/`, at the path they will have under `spec/`. A draft becomes an approved spec only when a human approves it. An agent review tells that human what to fix or decide first; it never replaces their approval.
+Drafts under `spec-drafts/` on the remote default branch are pending review. A human who did not author the draft must explicitly approve the reviewed revision. An agent review tells that human what to fix or decide first; it never replaces their approval, even in a fresh session.
 
 ## List pending drafts
 
-Find every `spec.md` under `spec-drafts/`. For each, show its path, its title, and whether it is new or amends the spec at the same path under `spec/`. If there are none, say so and stop.
+Fetch the remote default branch and read the queue from that ref, not from local or unmerged drafts. If you cannot refresh the queue, report that rather than approving from a stale copy. For each `spec.md` under `spec-drafts/`, show its path, title, and whether it is new or amends the spec at the same path under `spec/`. If there are none, say so and stop.
 
-Ask which draft to go through first. Handle one draft at a time, and finish or skip it before starting the next.
+Ask which draft to go through first. For the selected draft, identify its human authors and link the latest submission PR if available. If authorship is unclear, ask the team to confirm it before allowing approval; do not infer it from `generated.by`. Handle one draft at a time, and finish or skip it before starting the next.
 
 ## Review the draft
 
@@ -52,17 +52,17 @@ For each finding, quote or point to the passage and say what change or decision 
 
 Show the findings to the human and ask them to choose one:
 
-- **Fix first:** resolve the findings and decisions with the human, amend the draft following write-spec, and commit it. Review it again when the changes are substantive.
-- **Approve:** recommend this only when no blocking findings remain. The human may still approve over open findings; name them before they confirm.
+- **Request changes:** leave the draft pending and give its author the findings and decisions to resolve. The author submits the revision using [write-spec](../write-spec/SKILL.md). Review the updated draft once it lands; approval does not carry over to a revised draft.
+- **Approve:** only an independent human reviewer can approve. Recommend approval only when no blocking findings remain. If the reviewer chooses to approve over open findings, name them before they confirm and record them in the approval PR.
 - **Skip:** leave the draft in `spec-drafts/` and move on.
 
 ## Approve
 
-Approval comes only from the human, in their own words, for this draft. An agent review, a passing check or silence is not approval. Ask for their identifier if you do not know it. Then:
+Get explicit approval in the human reviewer's own words for the exact revision reviewed. Confirm their `human:<id>` and that they did not author or substantively edit the draft. An agent review, a passing check, the draft submission merge, or silence is not approval. If there is no independent approver, leave the draft pending. Then:
 
-1. Record their check in the draft's `verified` field as described in the [markdown-writer skill](../markdown-writer/SKILL.md): `by: human:<id>` and the current time. It must not be earlier than `generated.at`. For an amendment, the new check replaces the earlier one.
-2. Move the draft and its supporting files from `spec-drafts/<path>/` to `spec/<path>/` with `git mv`. For an amendment, the draft replaces the approved spec (`git mv -f`). Fix relative links that the move breaks.
-3. Commit only these files with the message `Approve spec: <title>`.
-4. Publish the approval through a pull request, never by pushing to the default branch. If you are on the default branch, first create a branch named `spec/<path>` from the current commit. Before pushing, show the commits the pull request will contain; if any are not about this spec, ask how to separate them. Push the branch and open a pull request to the default branch titled `Approve spec: <title>`. Its description summarises what the spec covers and how the review findings were resolved.
+1. Refresh the remote default branch. If the draft, its supporting files, or relevant approved specs changed since review, review the changes and obtain fresh approval before proceeding. Start a dedicated approval branch from the refreshed default branch, such as `spec/<path>`. If an approval PR is already open for this draft, report it rather than opening a duplicate.
+2. Record the human check in `verified`: `by: human:<id>` and the time they confirmed, no earlier than `generated.at`. For an amendment, the new check replaces the earlier one. Preserve the draft's `generated` metadata; approval does not rewrite the spec.
+3. Move the selected draft and its supporting files to the corresponding paths under `spec/`, replacing the approved spec for an amendment. Leave child drafts and unrelated files alone. Repair relative links broken by the move without altering the approved behaviour. Run host checks and commit only these changes as `Approve spec: <title>`.
+4. Inspect the PR diff, push the branch, and open a pull request to the default branch titled `Approve spec: <title>`. Include the submission PR if known, the reviewed default-branch commit, the approver, and the disposition of review findings. Never push to the default branch or merge the PR yourself. If publishing fails, report what remains local rather than claiming the approval was published.
 
-The approved spec governs implementation once the pull request is merged. Then return to the list of pending drafts.
+Return the approval PR link. Until it merges, the draft is still pending and any previous approved spec remains in force. Only after merge does the new or amended spec govern implementation.
