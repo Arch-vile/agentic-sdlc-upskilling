@@ -1,7 +1,7 @@
 ---
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T11:34:06+00:00"
+  at: "2026-12-16T12:10:23+00:00"
 verified:
   - by: "human:ville.takanen"
     at: "2026-12-03T06:08:32+00:00"
@@ -35,4 +35,8 @@ spec/:
     # Optional supporting files, e.g. sample CSV data or an API schema.
     <sub-feature>/:
       spec.md: Sub-feature specification
+spec-drafts/:
+  # Same layout as spec/. New specs and amendments awaiting human approval.
 ```
+
+Drafts under `spec-drafts/` do not govern implementation. Write drafts with the write-spec skill, and approve them into `spec/` with the review-spec skill.
