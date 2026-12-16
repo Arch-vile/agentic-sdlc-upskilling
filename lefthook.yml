@@ -1,0 +1,5 @@
+pre-commit:
+  commands:
+    okf-frontmatter:
+      glob: "*.{md,mdx}"
+      run: sh scripts/check-okf.sh --files {all_files}
