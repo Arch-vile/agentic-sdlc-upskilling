@@ -1,7 +1,7 @@
 ---
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:28:18+00:00"
+  at: "2026-12-16T12:30:26+00:00"
 verified: []
 ---
 
@@ -15,7 +15,7 @@ We are consumer users, not Netflix, so we cannot change Netflix's service or its
 
 The viewer must not have to download viewing history files by hand from time to time; the data has to stay current on its own. Netflix offers no public API, and Netflix shows viewing history only on a page of its own. A companion browser extension therefore reads the data with the viewer's existing Netflix session in the browser, and fetches the viewing history in the background. This is automated access that Netflix's terms of use restrict. We accept that for a personal proof of concept, but do not store credentials or run a separate automated browser.
 
-To fit in a couple of hours, the proof of concept relies only on what Netflix itself shows. It does not measure how much of a title the viewer has watched. As a result, a series the viewer abandoned after one episode, or removed from Continue Watching by hand, counts as watched.
+To fit in a couple of hours, the proof of concept relies only on what Netflix itself shows. It does not measure how much of a title the viewer has watched. As a result, a series the viewer abandoned after one episode, or removed from Continue Watching by hand, counts as watched. When titles have to be matched by name, a shared or localised name can also mark the wrong title. We accept these mistakes for the proof of concept.
 
 ## Blueprint
 
@@ -23,9 +23,9 @@ The proof of concept shows the viewer which of Netflix's recommended titles are 
 
 Recommendations are the rows of Netflix's home page, including Continue Watching. The app shows the same rows, so a title may appear on several rows. Viewing history is that of the Netflix profile the viewer is using in the browser; after the viewer switches profiles, the app shows only the new profile's data.
 
-Each time the viewer opens Netflix's home page, the extension captures the home page rows and fetches the viewing history at the same moment, and the app replaces its data with them. Until the first capture, the app tells the viewer to open Netflix's home page in the browser.
+Each time the viewer opens Netflix's home page, the extension captures the home page rows and fetches the whole viewing history at the same moment, and the app replaces its data with them. If any part of the capture fails, the app keeps its previous data and tells the viewer it may be out of date. Until the first capture, the app tells the viewer to open Netflix's home page in the browser.
 
-A title counts as in the viewing history when the history contains the title itself or any episode of it.
+A title counts as in the viewing history when the history contains the title itself or any episode of it. Titles are matched by Netflix's own title identifier when the extension can read it, and otherwise by name. A title's state is decided once and is the same on every row where it appears.
 
 | Title's state for the viewer | Treated as |
 | --- | --- |
@@ -43,14 +43,14 @@ Watched titles carry a marker. The viewer can also turn on a filter that leaves 
 | Companion browser extension | When the viewer opens Netflix's home page, captures its rows, fetches the viewing history with the viewer's session, and sends both to the local app. |
 | Local app | Shows the latest captured rows with watched markers and the filter. |
 
-The implementer chooses the browser and the form of the local app, as long as both run on the developer's machine.
+The implementer chooses the browser and the form of the local app, as long as both run on the developer's machine. The implementer also decides whether all home page rows or only those Netflix has loaded are captured, whether captured data survives an app restart, whether an open app refreshes itself when new data arrives, and how games and other badges are handled.
 
 ### Constraints
 
 - No changes are made to Netflix's service or its recommendations.
 - The proof of concept runs locally on one developer's machine and is not offered to other users.
 - The viewer never downloads or imports data files by hand.
-- The proof of concept never stores the viewer's Netflix credentials.
+- The proof of concept never stores the viewer's Netflix credentials and never runs a separate automated browser.
 
 ## Scenarios
 
@@ -72,6 +72,7 @@ Feature: Watched filter for recommendations
   Scenario: Series with one episode in the history
     Given the viewing history contains one episode of a series
     And the series is not on the Continue Watching row
+    And Netflix shows no new-content badge on it
     And it is on a home page row
     When the viewer views recommendations in the local app
     Then the series carries the watched marker
@@ -79,8 +80,9 @@ Feature: Watched filter for recommendations
   Scenario: Title on the Continue Watching row
     Given a series is in the viewer's viewing history
     And it is on the Continue Watching row
+    And it also appears on another home page row
     When the viewer views recommendations in the local app
-    Then the series does not carry the watched marker
+    Then the series carries no watched marker on either row
 
   Scenario Outline: Watched series with a new-content badge
     Given a series is in the viewer's viewing history
@@ -132,6 +134,13 @@ Feature: Watched filter for recommendations
     When the viewer opens Netflix's home page
     And then views recommendations in the local app
     Then the film carries the watched marker
+
+  Scenario: Capture fails
+    Given the local app shows data from an earlier capture
+    When the viewer opens Netflix's home page
+    And fetching the viewing history fails
+    Then the local app keeps the earlier data
+    And it tells the viewer the data may be out of date
 
   Scenario: Switching profiles
     Given the local app shows data for one Netflix profile
