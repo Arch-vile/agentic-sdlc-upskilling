@@ -3,7 +3,7 @@ name: review-spec
 description: "List the draft specs under spec-drafts/ that await approval, review them one at a time, and move each approved spec into spec/. Use when asked to review, check, approve or verify specs."
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:09:43+00:00"
+  at: "2026-12-16T12:30:58+00:00"
 verified: []
 ---
 
@@ -38,9 +38,11 @@ Read the draft, the approved spec it amends (if any), its parent and child specs
 
 ### Report
 
+Scale the review to the draft's stated purpose, scope and time budget. A short proof of concept needs fewer rules written down than a production feature. Mark a finding blocking only when a reasonable implementer's guess could produce behaviour the draft's purpose rules out. A detail that any reasonable choice would satisfy is at most should fix: suggest a default, or suggest naming it as the implementer's decision. On a repeat review, check first whether the earlier findings were resolved, and raise new depth only when it would change the outcome.
+
 Do not edit any file. Report findings, most severe first:
 
-- **Blocking:** an implementer would have to guess, or the draft contradicts itself.
+- **Blocking:** an implementer's guess could produce behaviour the draft's purpose rules out, or the draft contradicts itself.
 - **Should fix:** unclear, incomplete or misplaced content that does not block implementation.
 - **Note:** optional improvements.
 
