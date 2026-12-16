@@ -1,7 +1,7 @@
 ---
 generated:
-  by: openai-codex/gpt-6.2
-  at: "2026-11-25T13:36:15Z"
+  by: "claude-code/claude-opus-5-5"
+  at: "2026-12-16T11:31:02+00:00"
 verified: []
 ---
 
@@ -25,7 +25,7 @@ Keep a candidate only when both answers are yes.
 
 ## Rules
 
-- Each node is `specs/<node>/spec.md`, with a kebab-case directory name.
+- Each node is `spec/<node>/spec.md`, with a kebab-case directory name.
 - Follow the host’s existing tree and add depth where it expresses feature relationships; there is no fixed depth limit.
 - Start small. Propose few top-level nodes; three to seven suits most
   repositories.
@@ -50,7 +50,7 @@ Keep a candidate only when both answers are yes.
 One fenced tree of spec paths, one line of purpose per node:
 
 ```text
-specs/
+spec/
   auth/spec.md               Sign-in, sign-out and sessions.
   billing/spec.md            Plans, invoices and payment status.
     billing/invoices/spec.md Invoice numbering, PDFs and delivery.

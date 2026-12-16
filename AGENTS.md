@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "human:ville.takanen"
-  at: "2026-12-03T06:08:32+00:00"
+  by: "claude-code/claude-opus-5-5"
+  at: "2026-12-16T11:34:06+00:00"
 verified:
   - by: "human:ville.takanen"
     at: "2026-12-03T06:08:32+00:00"
@@ -26,7 +26,7 @@ A starter scaffold for Agentic SDLC practices
 
 ## Context map
 
-Specifications are stored by feature domain:yes.,
+Specifications are stored by feature domain:
 
 ```yaml
 spec/:
@@ -35,5 +35,4 @@ spec/:
     # Optional supporting files, e.g. sample CSV data or an API schema.
     <sub-feature>/:
       spec.md: Sub-feature specification
-docs/: this is for starter documentation
 ```
