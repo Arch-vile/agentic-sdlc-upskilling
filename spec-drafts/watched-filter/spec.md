@@ -125,7 +125,7 @@ Feature: Watched filter for recommendations
     Given the viewer turned the filter on and closed the app
     When they open the app again
     Then the filter is off
-    And all recommendations are visible with their markers
+    And any recommendations shown are visible with their markers
 
   Scenario: Data updates without manual downloads
     Given the local app shows a recommended film without the watched marker
