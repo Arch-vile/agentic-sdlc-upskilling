@@ -1,0 +1,62 @@
+---
+generated:
+  by: "claude-code/claude-opus-5-5"
+  at: "2026-12-16T12:13:25+00:00"
+verified: []
+---
+
+# Harness changelog
+
+This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
+
+Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-16: Spec drafts and approval queue
+
+**What:** New specs and amendments are written as drafts under `spec-drafts/` and committed. The `review-spec` skill lists the drafts awaiting approval and goes through them one at a time: agent review, then the human fixes, approves or skips. An approved draft gets the human's `verified` entry and moves to the same path under `spec/`.
+
+**Why:** A spec in `spec/` looked approved as soon as it was written. We want approved and unapproved specs to be separate, drafts to be shared through the repository, and approval to be a clear human step.
+
+**Effect on how we work:** Only specs under `spec/` govern implementation. To approve specs, run `review-spec` and go through the queue. Approval is one commit per spec (`Approve spec: <title>`).
+
+**Files:** `.agents/skills/write-spec/SKILL.md`, `.agents/skills/review-spec/SKILL.md`, `AGENTS.md`, `README.md`
+
+## 2026-12-16: Harness changelog
+
+**What:** This file, and the rule that every harness change adds an entry here.
+
+**Why:** We want to present the harness changes and their reasons to the whole team later. Git history shows what changed but rarely why, or how the way we work changed.
+
+**Effect on how we work:** Whoever changes the harness, human or agent, adds an entry here in the same change. The rule is in the ALWAYS list of `AGENTS.md`, so agents follow it without being reminded.
+
+**Files:** `HARNESS-CHANGELOG.md`, `AGENTS.md`, `README.md`
+
+## 2026-12-16: Spec review before human verification
+
+**What:** A new `review-spec` skill that reviews a draft spec and reports findings as blocking, should fix or note. If the same session wrote the spec, the review runs in a fresh-context subagent.
+
+**Why:** Our first spec (watched filter) had no step between drafting and human verification. The writer cannot see its own assumptions. The first review found three blocking gaps the writer had missed or left implicit: no data source, an ambiguous constraint and an undefined "watched to the end".
+
+**Effect on how we work:** Specs now go through write → agent review → fix or decide → human verification. The reviewer never edits the spec or records verification; only a human adds a `verified` entry.
+
+**Files:** `.agents/skills/review-spec/SKILL.md`, `README.md`
+
+## 2026-12-16: Harness inconsistencies fixed
+
+**What:** The write-spec skill now uses the `spec/` path from `AGENTS.md` instead of `specs/`. A context map typo and a reference to a non-existent `docs/` folder were removed from `AGENTS.md`. The README no longer mentions a devcontainer, and a leftover test file was removed.
+
+**Why:** The imported starter disagreed with itself, which would lead agents to write specs in the wrong place.
+
+**Effect on how we work:** Specs live in `spec/<feature>/spec.md`.
+
+**Files:** `.agents/skills/write-spec/`, `AGENTS.md`, `README.md` (commit `87fe0a8`)
+
+## 2026-12-16: Starter harness imported
+
+**What:** The Futu Agentic SDLC Starter: project instructions, the write-spec and markdown-writer skills, the Pi subagent extension, the OKF metadata check and its Lefthook hook.
+
+**Why:** A starting point for practising agentic SDLC.
+
+**Effect on how we work:** Specs are written with write-spec, and Markdown files carry `generated` and `verified` metadata.
+
+**Files:** `AGENTS.md`, `.agents/skills/`, `.pi/extensions/subagent/`, `scripts/check-okf.sh`, `lefthook.yml` (commit `25cbf94`)

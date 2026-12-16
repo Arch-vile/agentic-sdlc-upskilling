@@ -1,7 +1,7 @@
 ---
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T11:31:13+00:00"
+  at: "2026-12-16T12:10:23+00:00"
 ---
 
 # Agentic SDLC Upskilling
@@ -11,8 +11,10 @@ This repository uses the Futu Agentic SDLC Starter to practice specifying, build
 ## Get started with Pi
 
 1. Run `pi` from the repository root on your host, with access to a model. Review the project extension before trusting the project if Pi asks.
-2. Use `/skill:write-spec` to draft or update a feature spec under `spec/`, or `/skill:markdown-writer` to maintain Markdown authorship metadata. Pi discovers both skills in [`.agents/skills/`](.agents/skills/).
-3. The [subagent extension](.pi/extensions/subagent/) lets Pi delegate work in separate sessions, but this repository does not yet include project agent definitions or a ready-made review loop.
+2. Use `/skill:write-spec` to draft a new feature spec or an amendment. The draft goes to `spec-drafts/`, at the path it will have under `spec/`, and is committed. Use `/skill:markdown-writer` to maintain Markdown authorship metadata. Pi discovers the skills in [`.agents/skills/`](.agents/skills/).
+3. Use `/skill:review-spec` to list the drafts awaiting approval and go through them one at a time. Each draft gets an agent review, in a fresh-context subagent through the [subagent extension](.pi/extensions/subagent/) when the same session wrote it. A human then fixes, approves or skips it. An approved draft records the human's check in `verified` and moves to `spec/`. Only specs under `spec/` govern implementation. This repository does not yet include project agent definitions.
+
+Every change to the harness (instructions, skills, agents, extensions, scripts and hooks) gets an entry in [`HARNESS-CHANGELOG.md`](HARNESS-CHANGELOG.md) in the same change, so we can present the changes to the team.
 
 Project instructions live in [`AGENTS.md`](AGENTS.md). If Pi is already running, use `/reload` to pick up the imported skills and extension.
 
