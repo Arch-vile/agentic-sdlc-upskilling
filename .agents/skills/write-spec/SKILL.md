@@ -1,9 +1,9 @@
 ---
 name: write-spec
-description: Create or amend a living feature spec, resolve questions about expected behaviour, or propose how to organise a repository’s specs.
+description: Draft a new feature spec or amendment and submit it for human review, resolve questions about expected behaviour, or propose how to organise a repository’s specs.
 generated:
-  by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:09:43+00:00"
+  by: "pi/gpt-6.2-sol"
+  at: "2026-12-16T12:47:25+00:00"
 verified: []
 ---
 
@@ -36,10 +36,17 @@ Choose the form that makes meaning and gaps easiest for humans and agents to ins
 
 Split out a part when it can change independently. Link parent and child both ways. Use the [guide to splitting specs](references/splitting.md) for child specs and bulky attachments.
 
-## Record and hand over the change
+## Record provenance
 
 Every spec must include the Open Knowledge Format fields `generated` and `verified` in its frontmatter. Preserve any additional fields the project uses. For a substantive edit, including a rewrite from an older format into rules and examples, record the actual producer and current RFC 3339 time in `generated`. Formatting and link repairs preserve generation metadata. Use the same provenance on written proposals and Markdown attachments.
 
 A new spec starts with `verified: []`. When editing an existing spec, carry its latest human check into `verified`, including one recorded under the older `reviewed_by` field. Use `by: human:<id>` and keep the original date precision. A new human check replaces that entry. It covers the text only when dated at or after generation. Report gaps in attribution.
 
-Run host checks. Commit the draft on the current branch, staging only the draft's own files. Identify the changed spec, any open decision and text awaiting verification, and point to the review-spec skill for approval. Implement only from an approved spec under `spec/`, and only with explicit authorization.
+## Submit for review
+
+1. Run host checks and confirm the human author or co-authors and their `human:<id>` identifiers. `generated.by` identifies the producer, not the human author.
+2. Commit only the draft and its supporting files on a dedicated branch based on the remote default branch, such as `spec-draft/<path>`. Reuse the branch for an open submission PR for this draft. Inspect the PR diff before pushing; it must not include unrelated changes, implementation, or files under `spec/`.
+3. Push the branch and open (or update) a pull request to the default branch titled `Submit spec draft: <title>`. List the human authors, the draft path, open decisions and any checks that could not run. If you cannot publish, report what remains local and give the author the next step. Never push directly to the default branch or merge the PR yourself.
+4. Hand over the PR link. Explain that merging this submission only puts the draft in the shared **pending review** queue under `spec-drafts/`; it does not approve it. Ask a teammate who did not author the draft to use `/skill:review-spec` after it lands. If the draft was returned for changes, publish the revision the same way and request a new review.
+
+Do not record an approval in this skill. Implement only from an approved spec under `spec/` on the default branch, and only with explicit authorization.

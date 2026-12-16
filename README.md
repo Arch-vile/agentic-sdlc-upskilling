@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:34:22+00:00"
+  by: "pi/gpt-6.2-sol"
+  at: "2026-12-16T12:47:25+00:00"
 ---
 
 # Agentic SDLC Upskilling
@@ -11,8 +11,11 @@ This repository uses the Futu Agentic SDLC Starter to practice specifying, build
 ## Get started with Pi
 
 1. Run `pi` from the repository root on your host, with access to a model. Review the project extension before trusting the project if Pi asks.
-2. Use `/skill:write-spec` to draft a new feature spec or an amendment. The draft goes to `spec-drafts/`, at the path it will have under `spec/`, and is committed. Use `/skill:markdown-writer` to maintain Markdown authorship metadata. Pi discovers the skills in [`.agents/skills/`](.agents/skills/).
-3. Use `/skill:review-spec` to list the drafts awaiting approval and go through them one at a time. Each draft gets an agent review, in a fresh-context subagent through the [subagent extension](.pi/extensions/subagent/) when the same session wrote it. A human then fixes, approves or skips it. An approved draft records the human's check in `verified`, moves to `spec/` and is published through a pull request. Only specs under `spec/` on the default branch govern implementation. This repository does not yet include project agent definitions.
+2. **Submit a draft.** The author uses `/skill:write-spec` to write a new spec or amendment under `spec-drafts/` and publish a submission PR. Merging this PR puts the draft in the shared **pending review** queue; it does not change `spec/` or approve the draft.
+3. **Review and approve.** A teammate who did not author the draft uses `/skill:review-spec` to pick it from the default branch's queue. The agent reports findings; the human requests changes, approves the reviewed revision, or skips it. If changes are requested, the author submits a revised draft for another review.
+4. **Merge the approval.** The approval PR records the independent human's sign-off in `verified` and moves the draft into `spec/`. Only after that PR is merged does the new or amended spec govern implementation.
+
+Pi discovers these skills and `/skill:markdown-writer` in [`.agents/skills/`](.agents/skills/).
 
 Every change to the harness (instructions, skills, agents, extensions, scripts and hooks) gets an entry in [`HARNESS-CHANGELOG.md`](HARNESS-CHANGELOG.md) in the same change, so we can present the changes to the team.
 
