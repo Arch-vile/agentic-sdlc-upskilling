@@ -2,8 +2,8 @@
 name: write-spec
 description: Create or amend a living feature spec, resolve questions about expected behaviour, or propose how to organise a repository’s specs.
 generated:
-  by: openai-codex/gpt-6
-  at: "2026-11-30T18:53:15Z"
+  by: "claude-code/claude-opus-5-5"
+  at: "2026-12-16T11:31:02+00:00"
 verified: []
 ---
 
@@ -16,7 +16,7 @@ A living spec tells a reader what one feature is for and how it should behave.
 Read the request, the governing spec and its neighbours, and enough of the implementation to understand what happens today.
 
 - When the user changes the expected behaviour, amend the existing spec in place. If the spec already covers the request, point to the relevant passage.
-- For a new feature, write `specs/<feature>/spec.md`. Use a kebab-case directory name. Ask before adding a new top-level node to an existing tree.
+- For a new feature, write `spec/<feature>/spec.md`. Use a kebab-case directory name. Ask before adding a new top-level node to an existing tree.
 - When the code and spec disagree and intent is unclear, give a concrete example that distinguishes the outcomes. Ask which is intended. Preserve the disputed text and code until the user decides. Leave unsettled new rules unwritten.
 - When asked how to organise a repository’s specs, use the [guide to organising specs](references/spec-tree.md). Propose paths and explain what each spec would cover. Create the files once the user approves the layout.
 
