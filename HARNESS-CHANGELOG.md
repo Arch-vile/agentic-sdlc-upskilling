@@ -1,7 +1,7 @@
 ---
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:10:23+00:00"
+  at: "2026-12-16T12:12:32+00:00"
 verified: []
 ---
 
@@ -27,9 +27,9 @@ Add an entry in the same change that modifies the harness. Newest entries go fir
 
 **Why:** We want to present the harness changes and their reasons to the whole team later. Git history shows what changed but rarely why, or how the way we work changed.
 
-**Effect on how we work:** Whoever changes the harness, human or agent, adds an entry here in the same change.
+**Effect on how we work:** Whoever changes the harness, human or agent, adds an entry here in the same change. The rule is in the ALWAYS list of `AGENTS.md`, so agents follow it without being reminded.
 
-**Files:** `HARNESS-CHANGELOG.md`, `README.md`
+**Files:** `HARNESS-CHANGELOG.md`, `AGENTS.md`, `README.md`
 
 ## 2026-12-16: Spec review before human verification
 

@@ -1,7 +1,7 @@
 ---
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:10:23+00:00"
+  at: "2026-12-16T12:12:32+00:00"
 verified:
   - by: "human:ville.takanen"
     at: "2026-12-03T06:08:32+00:00"
@@ -23,6 +23,7 @@ A starter scaffold for Agentic SDLC practices
 **ALWAYS**
 - Print exact diff, when this file is edited by an Agent
 - Flag any changes done to specs, during implementation
+- Add an entry to `HARNESS-CHANGELOG.md` in the same change, when changing the harness (this file, skills, agents, extensions, scripts or hooks)
 
 ## Context map
 
