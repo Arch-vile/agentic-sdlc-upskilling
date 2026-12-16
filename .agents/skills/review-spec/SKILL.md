@@ -3,7 +3,7 @@ name: review-spec
 description: "List the draft specs under spec-drafts/ that await approval, review them one at a time, and move each approved spec into spec/. Use when asked to review, check, approve or verify specs."
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:09:43+00:00"
+  at: "2026-12-16T12:34:22+00:00"
 verified: []
 ---
 
@@ -38,9 +38,11 @@ Read the draft, the approved spec it amends (if any), its parent and child specs
 
 ### Report
 
+Scale the review to the draft's stated purpose, scope and time budget. A short proof of concept needs fewer rules written down than a production feature. Mark a finding blocking only when a reasonable implementer's guess could produce behaviour the draft's purpose rules out. A detail that any reasonable choice would satisfy is at most should fix: suggest a default, or suggest naming it as the implementer's decision. On a repeat review, check first whether the earlier findings were resolved, and raise new depth only when it would change the outcome.
+
 Do not edit any file. Report findings, most severe first:
 
-- **Blocking:** an implementer would have to guess, or the draft contradicts itself.
+- **Blocking:** an implementer's guess could produce behaviour the draft's purpose rules out, or the draft contradicts itself.
 - **Should fix:** unclear, incomplete or misplaced content that does not block implementation.
 - **Note:** optional improvements.
 
@@ -61,5 +63,6 @@ Approval comes only from the human, in their own words, for this draft. An agent
 1. Record their check in the draft's `verified` field as described in the [markdown-writer skill](../markdown-writer/SKILL.md): `by: human:<id>` and the current time. It must not be earlier than `generated.at`. For an amendment, the new check replaces the earlier one.
 2. Move the draft and its supporting files from `spec-drafts/<path>/` to `spec/<path>/` with `git mv`. For an amendment, the draft replaces the approved spec (`git mv -f`). Fix relative links that the move breaks.
 3. Commit only these files with the message `Approve spec: <title>`.
+4. Publish the approval through a pull request, never by pushing to the default branch. If you are on the default branch, first create a branch named `spec/<path>` from the current commit. Before pushing, show the commits the pull request will contain; if any are not about this spec, ask how to separate them. Push the branch and open a pull request to the default branch titled `Approve spec: <title>`. Its description summarises what the spec covers and how the review findings were resolved.
 
-Then return to the list of pending drafts.
+The approved spec governs implementation once the pull request is merged. Then return to the list of pending drafts.

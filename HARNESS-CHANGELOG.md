@@ -1,7 +1,7 @@
 ---
 generated:
   by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T12:13:25+00:00"
+  at: "2026-12-16T12:34:22+00:00"
 verified: []
 ---
 
@@ -10,6 +10,26 @@ verified: []
 This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
 
 Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-16: Spec approvals through pull requests
+
+**What:** After approving a spec, `review-spec` commits the move to `spec/` on a `spec/<path>` branch and opens a pull request titled `Approve spec: <title>`. It never pushes an approval to the default branch.
+
+**Why:** The approval flow did not say how an approved spec reaches the default branch. We want the team to see each approval and merge it deliberately.
+
+**Effect on how we work:** An approved spec governs implementation once its pull request is merged.
+
+**Files:** `.agents/skills/review-spec/SKILL.md`, `README.md`, `HARNESS-CHANGELOG.md`
+
+## 2026-12-16: Reviews scaled to the spec's scope
+
+**What:** The `review-spec` skill now tells the reviewer to scale findings to the draft's stated purpose, scope and time budget. Only guesses that could break the draft's purpose are blocking. Details any reasonable choice would satisfy get a suggested default or are named as the implementer's decision.
+
+**Why:** Our first spec was a two-hour proof of concept. Each of three review rounds found a new set of blocking findings, each a level deeper in implementation detail, and the spec kept growing instead of becoming ready to approve.
+
+**Effect on how we work:** Reviews of small specs should converge in fewer rounds. Leaving a detail to the implementer, said explicitly in the spec, is a valid way to resolve a finding.
+
+**Files:** `.agents/skills/review-spec/SKILL.md`, `HARNESS-CHANGELOG.md`
 
 ## 2026-12-16: Spec drafts and approval queue
 
