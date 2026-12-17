@@ -1,7 +1,7 @@
 ---
 generated:
   by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T11:05:16+00:00"
+  at: "2026-12-17T11:24:19+00:00"
 verified: []
 ---
 
@@ -10,6 +10,16 @@ verified: []
 This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
 
 Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-17: Default placement for feature spec drafts
+
+**What:** Defined how `write-spec` selects a draft path for one feature, and distinguished routine placement from designing or reorganising a spec tree.
+
+**Why:** An unrelated existing spec should not force a path approval for every new feature.
+
+**Effect on how we work:** Use a clearly related domain or default to a kebab-case top-level feature path. Flag the chosen path in the handover. Ask when the choice affects which spec governs the work or requires reorganising existing specs. Independent spec approval is unchanged.
+
+**Files:** `.agents/skills/write-spec/SKILL.md`, `.agents/skills/write-spec/references/spec-tree.md`, `HARNESS-CHANGELOG.md`
 
 ## 2026-12-17: Shared workflow for Pi, Claude Code and Copilot
 
