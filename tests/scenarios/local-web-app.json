@@ -1,0 +1,3 @@
+{
+  "Open the greeting from a local checkout": ["npx", "playwright", "test", "tests/e2e/local-web-app.spec.js"]
+}
