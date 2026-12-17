@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T11:05:16+00:00"
+  by: "copilot/claude-opus-5.5"
+  at: "2026-12-17T11:26:27+00:00"
 ---
 
 # Workshop harness: run the pilot
@@ -12,7 +12,7 @@ This implements the [workshop plan](workshops/agentic-sdlc-harness-plan.md) with
 
 For Claude Code, GitHub Copilot or another agent, see the [shared agent workflow](agent-workflow.md). The Pi commands below are shortcuts for reading the same skills.
 
-Run Pi from the repository root with model access, authenticated Git and GitHub CLI access. Use `/reload` in an existing session. Use `/skill:run-harness` with your idea or issue URL to find the next decision. Name the project owner and a human spec author; have a different teammate ready to approve the spec. The dashboard pilot has no approved vision yet. The existing watched-filter spec does not govern it.
+Run Pi from the repository root with model access, authenticated Git and GitHub CLI access. Use `/reload` in an existing session. Use `/skill:run-harness` with your idea or issue URL to find the next decision. Name the project owner and a human spec author; have a different teammate ready to approve the spec. The dashboard pilot has no approved vision yet.
 
 | Stage | What the agent prepares | What lets work proceed |
 | --- | --- | --- |
