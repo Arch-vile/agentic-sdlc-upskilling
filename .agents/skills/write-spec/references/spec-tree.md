@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "claude-code/claude-opus-5-5"
-  at: "2026-12-16T11:31:02+00:00"
+  by: "pi/gpt-6.2-sol"
+  at: "2026-12-17T11:24:19+00:00"
 verified: []
 ---
 
@@ -32,8 +32,7 @@ Keep a candidate only when both answers are yes.
 - Add a child when it owns independently changing behaviour and scenarios.
 - Name nodes after behaviour ("billing"), not after technology ("stripe")
   or layers ("backend").
-- In a repository that already has specs, extend the existing tree, and ask
-  before adding a top-level node.
+- When drafting a single feature, follow [the write-spec path rules](../SKILL.md): use a clearly related domain or choose a new top-level path. This guide's proposal and approval steps apply to explicit tree design or reorganisation, not routine draft placement.
 
 ## Steps
 

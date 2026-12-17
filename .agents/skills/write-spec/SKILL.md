@@ -3,7 +3,7 @@ name: write-spec
 description: Draft a new feature spec or amendment and submit it for human review, resolve questions about expected behaviour, or propose how to organise a repository’s specs.
 generated:
   by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T10:56:40+00:00"
+  at: "2026-12-17T11:24:19+00:00"
 verified: []
 ---
 
@@ -20,7 +20,7 @@ Read the request, the governing spec and its neighbours, and enough of the imple
 Write every new spec and every amendment as a draft under `spec-drafts/`, at the path it will have under `spec/`. Approved specs under `spec/` change only when a draft is approved with the [review-spec skill](../review-spec/SKILL.md).
 
 - When the user changes the expected behaviour, copy `spec/<path>/spec.md` to `spec-drafts/<path>/spec.md` and amend the copy. If a draft already exists there, amend the draft. If the spec already covers the request, point to the relevant passage.
-- For a new feature, write `spec-drafts/<feature>/spec.md`. Use a kebab-case directory name. Ask before adding a new top-level node to an existing tree.
+- For a new feature, pick the path without asking for routine confirmation. If the feature clearly belongs under an existing domain, use `spec-drafts/<domain>/<feature>/spec.md`; otherwise use `spec-drafts/<feature>/spec.md`, even if unrelated domains already exist. Use kebab-case names based on behaviour, not technology. Note the chosen path in the handover. Ask only if plausible placements would change which existing spec governs the work or if the change requires reorganising existing specs.
 - When the code and spec disagree and intent is unclear, give a concrete example that distinguishes the outcomes. Ask which is intended. Preserve the disputed text and code until the user decides. Leave unsettled new rules unwritten.
 - When asked how to organise a repository’s specs, use the [guide to organising specs](references/spec-tree.md). Propose paths and explain what each spec would cover. Create the files once the user approves the layout.
 
