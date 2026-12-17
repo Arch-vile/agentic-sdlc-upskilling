@@ -17,7 +17,7 @@ from sdlc_spec_guard import SPEC_PATH, changed_paths, git
 NON_PRODUCT = re.compile(
     r"(?:\.agents/.*|\.pi/.*|\.github/.*|\.claude/rules/.*\.md|docs/.*\.md|"
     r"docs/workshops/agentic-sdlc-harness-map\.html|spec/.*|spec-drafts/.*|"
-    r"scripts/(?:check-okf\.sh|sdlc_spec_guard\.py|sdlc_scenarios\.py|test_sdlc\.py)|"
+    r"scripts/(?:check-okf\.sh|sdlc_gate\.py|sdlc_spec_guard\.py|sdlc_scenarios\.py|test_sdlc\.py)|"
     r"AGENTS\.md|README\.md|HARNESS-CHANGELOG\.md|lefthook\.yml|\.gitignore|\.gitattributes)"
 )
 

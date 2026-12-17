@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T11:39:25+00:00"
+  by: "claude-code/claude-opus-5-5"
+  at: "2026-12-17T11:52:56+00:00"
 ---
 
 # Workshop harness: run the pilot
@@ -55,7 +55,7 @@ See the [visual walkthrough in the HTML field guide](workshops/agentic-sdlc-harn
 
 ## Evidence conventions
 
-Use the GitHub issue for the stage, state, next action/owner, and work checklist. Link durable Markdown in Git and CI artifacts or PR discussions in GitHub. Use immutable file permalinks and full commit SHAs, not just branch links. Record each gate as an issue comment, e.g. `Design — passed | <design link + SHA> | <spec link + SHA> | <author authorization comment and date>`. A checked box, template text, or label is not approval. When evidence is missing, stale, or failed, set State to `Blocked` and name the next decision and who owes it. Do not copy claims from an agent into a human approval.
+Use the GitHub issue for the stage, state, next action/owner, and work checklist. Link durable Markdown in Git and CI artifacts or PR discussions in GitHub. Use immutable file permalinks and full commit SHAs, not just branch links. Record each gate as an issue comment, e.g. `Design — passed | <design link + SHA> | <spec link + SHA> | <author authorization comment and date>`. Post it and update the issue's tracking lines with `python3 -B scripts/sdlc_gate.py`; it rejects branch links and a next action without a GitHub owner, and `--dry-run` prints the proposed update without publishing. A checked box, template text, or label is not approval. When evidence is missing, stale, or failed, set State to `Blocked` and name the next decision and who owes it. Do not copy claims from an agent into a human approval.
 
 For spec approval: use a same-repo `spec/<path>` branch off current default, title `Approve spec: <title>`, link the feature issue and submission PR, identify draft authors, and record the independent human's `verified` entry with their GitHub login. The PR only moves the queued draft and unchanged included attachments; no behavior edits or implementation. The recorded approver inspects the PR and posts `Approve spec: <full approval PR head SHA>` as a standalone PR comment from their repository-member account. A maintainer re-runs **Approved spec protection** (re-run all jobs) after the comment. The CI status validates the move and exact-head sign-off, not whether the approver also authored the draft; the agent and human merger must compare against the submission authors. Updating an approval branch requires rechecking the queued draft and obtaining a new exact-head comment.
 

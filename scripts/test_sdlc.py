@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 
+import sdlc_gate
+
 SCRIPTS = Path(__file__).resolve().parent
 DRAFT = '''---
 generated:
@@ -151,6 +153,41 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn(head, result.stdout)
         self.assertEqual(result.stdout.count("| PASS |"), 2)
+
+
+SHA = "8c1c5cff1adf70365b784149433486f84c883e40"
+REPO = "https://github.com/example/repo"
+TRACKED = "### Workflow tracking\n\n**Stage:** Design\n**State:** Blocked\n**Next action / owner:** Authorize / @author\n\n- Implementation PR:\n"
+
+
+class GateRecordTests(unittest.TestCase):
+    def test_comment_follows_the_evidence_convention(self):
+        text = sdlc_gate.comment("Design", "passed", [f"[design]({REPO}/blob/{SHA}/docs/design/x.md)", f"{REPO}/pull/12"],
+                                 "@author authorized, 2026-12-17")
+        self.assertEqual(text, f"Design — passed | [design]({REPO}/blob/{SHA}/docs/design/x.md) · {REPO}/pull/12"
+                               " | @author authorized, 2026-12-17")
+
+    def test_branch_links_and_missing_links_are_rejected(self):
+        sdlc_gate.check_evidence([f"{REPO}/blob/{SHA}/spec/x/spec.md", f"{REPO}/pull/11#issuecomment-1"])
+        for bad in ([], ["approved in chat"], [f"{REPO}/blob/main/spec/x/spec.md"], [f"{REPO}/commit/8c1c5cf"]):
+            with self.assertRaises(ValueError):
+                sdlc_gate.check_evidence(bad)
+
+    def test_next_action_must_name_a_github_owner(self):
+        sdlc_gate.check_next("Authorize the design / @Arch-vile")
+        for bad in ("Authorize the design", "Authorize / spec author", "Authorize / @"):
+            with self.assertRaises(ValueError):
+                sdlc_gate.check_next(bad)
+
+    def test_body_update_changes_only_tracking_lines(self):
+        body = sdlc_gate.update_body(TRACKED, ("Implementation", "In progress", "Build / @agent"))
+        self.assertEqual(body, TRACKED.replace("Design\n", "Implementation\n").replace("Blocked", "In progress")
+                         .replace("Authorize / @author", "Build / @agent"))
+
+    def test_body_without_or_with_duplicate_tracking_fails(self):
+        for body in (TRACKED.replace("**State:** Blocked\n", ""), TRACKED + "**Stage:** Other\n"):
+            with self.assertRaises(ValueError):
+                sdlc_gate.update_body(body, ("Design", "Blocked", "Authorize / @author"))
 
 
 if __name__ == "__main__":

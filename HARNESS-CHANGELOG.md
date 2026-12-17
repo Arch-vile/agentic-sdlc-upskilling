@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T11:39:25+00:00"
+  by: "claude-code/claude-opus-5-5"
+  at: "2026-12-17T11:52:56+00:00"
 verified: []
 ---
 
@@ -10,6 +10,16 @@ verified: []
 This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
 
 Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-17: Script for gate comments and issue tracking
+
+**What:** Added `scripts/sdlc_gate.py`, which posts a gate comment in the documented format and updates the issue's Stage, State and Next action / owner lines. It rejects branch links in place of commit permalinks and a next action without a GitHub owner. `--dry-run` prints the proposed update without publishing.
+
+**Why:** Agents wrote each gate comment and body edit by hand, which repeated the same string handling at every stage and let the format drift.
+
+**Effect on how we work:** `run-harness` and the operating guide point to the script for recording gates. Gate decisions are unchanged: the agent still verifies the evidence, and humans still approve. The script is exempt from scenario checks like the other harness scripts.
+
+**Files:** `scripts/sdlc_gate.py`, `scripts/test_sdlc.py`, `scripts/sdlc_scenarios.py`, `.agents/skills/run-harness/SKILL.md`, `docs/harness.md`, `HARNESS-CHANGELOG.md`
 
 ## 2026-12-17: Visual guide to spec approval
 
