@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From idea to working change · Harness field guide</title>
+<style>
+  :root { color-scheme: light; --paper:#f6f7f3; --white:#fff; --ink:#142c28; --muted:#415b54; --line:#c8d6cf; --accent:#125844; --mint:#e0f3e8; --warn:#fff3d4; }
+  * { box-sizing:border-box; }
+  html { scroll-padding-top:1rem; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,sans-serif; }
+  a { color:var(--accent); text-underline-offset:.2em; }
+  a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #197861; outline-offset:3px; }
+  .wrap { max-width:76rem; margin:auto; padding-inline:clamp(1rem,4vw,3rem); }
+  header { background:#143a31; color:#fff; padding-block:clamp(2rem,6vw,5rem); }
+  header a { color:#b5f5d6; }
+  .eyebrow { font-size:.78rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
+  header .eyebrow { color:#b5f5d6; }
+  h1,h2,h3,p { margin:0 0 .65rem; }
+  h1 { font-size:clamp(2.45rem,7vw,5.25rem); line-height:1.04; letter-spacing:-.055em; max-width:15ch; }
+  header p { max-width:63ch; }
+  .intro { font-size:clamp(1.05rem,2vw,1.3rem); margin-block:1rem; }
+  main { padding-block:1.75rem 3rem; }
+  section { margin-block:0 2.5rem; }
+  h2 { font-size:clamp(1.5rem,4vw,2.25rem); letter-spacing:-.035em; line-height:1.15; }
+  h3 { font-size:1.03rem; }
+  ul { margin:.3rem 0 0; padding-left:1.2rem; }
+  li + li { margin-top:.3rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.8rem; }
+  .card, details, .example, .rules { background:var(--white); border:1px solid var(--line); border-radius:.85rem; padding:1rem; }
+  .card p:last-child, .rules p:last-child, .example p:last-child { margin-bottom:0; }
+  .quick { margin-block:1.1rem 0; display:flex; flex-wrap:wrap; gap:.3rem 1.25rem; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); list-style:none; padding:0; gap:.5rem; margin-block:1rem; }
+  .steps li { margin:0; }
+  .steps a { display:block; height:100%; padding:.65rem .75rem; background:var(--mint); border:1px solid var(--line); border-radius:.65rem; font-weight:700; }
+  .steps a:hover, .steps a[aria-current] { background:var(--accent); color:#fff; }
+  .steps span { display:block; font-size:.75rem; font-variant-numeric:tabular-nums; }
+  details { margin-bottom:.55rem; padding:0; }
+  details:target { border-color:var(--accent); box-shadow:0 0 0 2px var(--mint); }
+  summary { padding:.85rem 1rem; cursor:pointer; font-weight:750; font-size:1.1rem; }
+  details[open] summary { border-bottom:1px solid var(--line); }
+  .detail { padding:1rem; }
+  .stage-notes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; margin:0; }
+  dt { font-weight:750; }
+  dd { margin:0; }
+  .gate { border-left:.25rem solid var(--accent); padding:.15rem .65rem; background:var(--mint); }
+  .blocked { border-left-color:#946415; background:var(--warn); }
+  .rules { margin-block:1rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.5rem; }
+  button, select { font:inherit; color:var(--ink); border:1px solid #718a80; border-radius:.45rem; background:var(--white); padding:.4rem .65rem; }
+  button { cursor:pointer; }
+  button:hover { background:var(--mint); }
+  select { max-width:100%; }
+  .example { border-top:.35rem solid var(--accent); }
+  .example label { display:block; font-weight:750; margin-top:.75rem; }
+  .example select { margin-block:.35rem .85rem; }
+  .result { margin:0; padding:.75rem; background:var(--mint); border-radius:.5rem; }
+  .result[data-state="blocked"] { background:var(--warn); }
+  .result dd + dt { margin-top:.45rem; }
+  .table-scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; text-align:left; background:var(--white); }
+  th, td { padding:.7rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { background:var(--mint); }
+  code { overflow-wrap:anywhere; }
+  .muted { color:var(--muted); }
+  footer { padding-block:1.25rem 2rem; border-top:1px solid var(--line); }
+  [hidden] { display:none !important; }
+  @media print { header { color:var(--ink); background:#fff; padding-block:1rem; } header a, header .eyebrow { color:var(--accent); } .quick, .controls, .steps, .example label, .example select { display:none; } details > .detail { display:block !important; } .card, details, tr { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Agentic SDLC · Workshop pilot</p>
+    <h1>From idea to working change</h1>
+    <p class="intro">Humans decide what to build and whether it works. Agents build and test locally. CI reports what passed for PR acceptance. Packaging, publishing, and deployment are out of scope.</p>
+    <p><strong>Proposed workflow:</strong> this is a guide to the workshop design, not proof that its gates are configured in your project. See the <a href="agentic-sdlc-harness-plan.md">written harness plan</a> for the scope and open decisions.</p>
+    <nav class="quick" aria-label="On this page"><a href="#start">Start here</a><a href="#workflow">Workflow</a><a href="#try-it">Try a handoff</a><a href="#acceptance">Acceptance packet</a><a href="#feedback">Bugs and feedback</a><a href="#skills">Skills</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="start" aria-labelledby="start-heading">
+    <h2 id="start-heading">New to the project? Start here.</h2>
+    <div class="grid">
+      <article class="card"><h3>1. Read the vision</h3><p>Open <code>docs/vision.md</code> and check its approval PR. It tells you who the project serves and what’s out of scope. No approved vision? Help the project owner prepare or approve it first.</p></article>
+      <article class="card"><h3>2. Open the feature issue</h3><p>The GitHub issue is your starting point for active work. Look for its current stage, next action, and links to the spec, design, tasks, and PR. For a new idea, open an issue with the outcome you want and who will own the spec.</p></article>
+      <article class="card"><h3>3. Find the decision you owe</h3><p>Follow the issue’s evidence links. An independent teammate approves the spec. The spec author checks the design and tries the finished change. An agent can prepare evidence, but can’t approve on your behalf.</p></article>
+    </div>
+  </section>
+
+  <section id="workflow" aria-labelledby="workflow-heading">
+    <h2 id="workflow-heading">The five stages</h2>
+    <p class="muted">Choose a stage to see its deliverables, who owns the gate, and what happens if work can’t proceed.</p>
+    <nav aria-label="Workflow stages">
+      <ol class="steps">
+        <li><a href="#vision"><span>01</span>Vision</a></li>
+        <li><a href="#spec"><span>02</span>Spec</a></li>
+        <li><a href="#design"><span>03</span>Design</a></li>
+        <li><a href="#build"><span>04</span>Build</a></li>
+        <li><a href="#accept"><span>05</span>Accept</a></li>
+      </ol>
+    </nav>
+    <div class="controls" id="stage-controls" hidden><button type="button" id="expand">Expand all stages</button><button type="button" id="collapse">Collapse all stages</button></div>
+
+    <details id="vision" open>
+      <summary>01 · Vision <small>— once per project</small></summary>
+      <div class="detail"><dl class="stage-notes">
+        <div><dt>Agent delivers</dt><dd><code>docs/vision.md</code> and a vision PR. Describe the users, problem, success, and what’s out of scope.</dd></div>
+        <div class="gate"><dt>Gate · Project owner</dt><dd>The owner approves the exact vision revision in the PR and it lands. On an existing project, reuse the approved vision.</dd></div>
+        <div><dt>If blocked</dt><dd>Refine the vision with the owner. Don’t start feature work until it is approved and merged.</dd></div>
+      </dl></div>
+    </details>
+    <details id="spec">
+      <summary>02 · Intake and specification</summary>
+      <div class="detail"><dl class="stage-notes">
+        <div><dt>Agent delivers</dt><dd>A feature issue with the outcome, scope, and human spec author; a focused draft in <code>spec-drafts/</code> with observable scenarios; a submission PR and, after review, a separate approval PR.</dd></div>
+        <div class="gate"><dt>Gate · Independent human reviewer</dt><dd>Merging the submission only queues the draft. A teammate who didn’t author it approves the exact reviewed revision, recorded in <code>verified</code>. The approval PR must land in <code>spec/</code> before it governs the work.</dd></div>
+        <div><dt>If blocked</dt><dd>Resolve unclear behavior, split broad features, or resubmit the revision. No task breakdown from a pending draft.</dd></div>
+      </dl></div>
+    </details>
+    <details id="design">
+      <summary>03 · Design and task planning</summary>
+      <div class="detail"><dl class="stage-notes">
+        <div><dt>Agent delivers</dt><dd>A short Markdown design: approach, affected areas, and checks mapped to spec scenarios. Add architecture decision records (ADRs) for consequential choices. Put build and test tasks with clear outcomes in the issue checklist; use separate issues only for independently workable and verifiable tasks.</dd></div>
+        <div class="gate"><dt>Gate · Spec author</dt><dd>Checks the design against the approved spec, verifies that each scenario has a planned check and that open choices are resolved, and records explicit authorization to implement the linked design revision in the issue.</dd></div>
+        <div><dt>If blocked</dt><dd>Resolve design or test gaps before coding. If expected behavior needs to change or is unclear, stop and send a spec amendment through independent approval.</dd></div>
+      </dl></div>
+    </details>
+    <details id="build">
+      <summary>04 · Implementation</summary>
+      <div class="detail"><dl class="stage-notes">
+        <div><dt>Agent delivers</dt><dd>One implementation PR for the small feature, linked to the issue and approved spec revision, with code, tests, and an <a href="#acceptance">acceptance packet</a>. Once authorized, the agent can build, run, and test locally without waiting for CI or a deployment.</dd></div>
+        <div class="gate"><dt>Gate · CI and implementing agent</dt><dd>Required checks pass on the current PR head and the packet is ready for the human to test.</dd></div>
+        <div><dt>If blocked</dt><dd>Fix failing or missing checks. Pause for choices outside the authorized design, including new dependencies or build tools. A spec gap needs a separate amendment, never a change to <code>spec/</code> in this PR.</dd></div>
+      </dl></div>
+    </details>
+    <details id="accept">
+      <summary>05 · Acceptance and merge</summary>
+      <div class="detail"><dl class="stage-notes">
+        <div><dt>Deliverables</dt><dd>The spec author’s hands-on test findings, decisions on remaining risks, and acceptance tied to the tested PR revision.</dd></div>
+        <div class="gate"><dt>Gate · Spec author, CI and human merger</dt><dd>The spec author accepts the tested revision and decides which risks are tolerable. A human merges only after that decision and required checks pass, then closes the issue. No human code review or release step is required.</dd></div>
+        <div><dt>If blocked</dt><dd>For a defect, fix it in the same PR, regenerate evidence for the new head, and get fresh acceptance. For a spec gap, go back to specification.</dd></div>
+      </dl></div>
+    </details>
+    <aside class="rules">
+      <h3>What counts as passing a gate?</h3>
+      <p>Record the gate name, evidence link and exact revision, and the decision-maker and date when a human decision is required. A checkbox or label alone doesn’t count. If the evidence is missing, stale, or failed, mark the issue blocked and name the next action and its owner. After an approved change in behavior, recheck affected downstream gates.</p>
+      <p>Skills tell participating agents when to stop. Repository checks enforce merge rules only when configured.</p>
+    </aside>
+  </section>
+
+  <section id="try-it" aria-labelledby="try-heading">
+    <div class="example">
+      <p class="eyebrow">Worked example · Status dashboard</p>
+      <h2 id="try-heading">Would you let this feature proceed?</h2>
+      <p>A proposed dashboard feature shows each feature’s stage and, if it’s blocked, the next action. Try different handoffs below. These are sample decisions, not live project status.</p>
+      <div id="sim-controls" hidden>
+        <label for="handoff">What happened?</label>
+        <select id="handoff">
+          <option value="draft">The spec draft submission merged</option>
+          <option value="no-design">The spec is approved, but the design isn’t authorized</option>
+          <option value="ready">The author authorized the linked design</option>
+          <option value="missing-ci">The demo is ready, but a scenario has no CI result</option>
+          <option value="defect">The author found a defect during hands-on testing</option>
+          <option value="gap">The team found behavior the spec doesn’t define</option>
+          <option value="accepted">The current revision passed checks and was accepted</option>
+        </select>
+      </div>
+      <dl class="result" id="handoff-result" data-state="blocked" aria-live="polite" aria-atomic="true">
+        <dt>Decision</dt><dd id="decision">Wait · specification gate</dd>
+        <dt>Next action</dt><dd id="next-action">An independent human reviews the queued draft. Merge the separate approval PR before breaking the feature into tasks.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="acceptance" aria-labelledby="acceptance-heading">
+    <h2 id="acceptance-heading">Inside the acceptance packet</h2>
+    <p>Open the implementation PR. Use this evidence to decide whether the change works without reading its code.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="acceptance-heading">
+      <table>
+        <thead><tr><th scope="col">Evidence</th><th scope="col">Owner</th><th scope="col">What to look for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Scenario results</th><td>CI</td><td>Pass/fail for each named spec scenario on the current PR head. Missing results are not passes; agent summaries are not proof.</td></tr>
+          <tr><th scope="row">Demo</th><td>Implementing agent</td><td>Screenshots or a short video showing each scenario.</td></tr>
+          <tr><th scope="row">Hands-on test</th><td>Agent prepares; spec author tests</td><td>Local run instructions, scenario steps, and the author’s recorded findings on the revision they tried.</td></tr>
+          <tr><th scope="row">Remaining risks</th><td>Agent lists; spec author decides</td><td>Assumptions, untested areas, limitations, and the human decision about which risks block merge.</td></tr>
+          <tr><th scope="row">Approved specs unchanged</th><td>CI</td><td>An implementation PR fails if it touches <code>spec/</code>. Only dedicated approval PRs through the <code>spec/&lt;path&gt;</code> workflow are exempt, with no implementation changes; a branch name alone isn’t approval.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="feedback" aria-labelledby="feedback-heading">
+    <h2 id="feedback-heading">Bugs and feedback</h2>
+    <p>Record what human testing surfaced. Fix defects found during acceptance in the same PR; if a bug appears later, file a GitHub issue with expected and actual behavior, reproduction steps, local environment, evidence, and the affected revision and scenario. A regression gets a regression test and follows fix and acceptance; new or ambiguous behavior goes through spec review first. Turn recurring problems into proposed tests or harness improvements.</p>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Which skill do I reach for?</h2>
+    <div class="grid">
+      <article class="card"><h3>Available in the starter</h3><ul>
+        <li><code>write-spec</code>: draft and submit a feature spec or amendment.</li>
+        <li><code>review-spec</code>: check readiness and guide an independent human through approval.</li>
+        <li><code>markdown-writer</code>: maintain authorship and human verification metadata in Markdown.</li>
+      </ul></article>
+      <article class="card"><h3>Proposed for the pilot</h3><ul>
+        <li><code>write-vision</code>: draft the vision and hand it to the owner.</li>
+        <li><code>plan-feature</code>: check spec approval and prepare design, tasks, and authorization handoff.</li>
+        <li><code>deliver-feature</code>: verify gates, implement, assemble evidence, and write the release note.</li>
+      </ul></article>
+      <article class="card"><h3>Start with a template</h3><p>Use a bug issue template first. Promote it to a <code>file-bug</code> skill if the template proves useful enough to automate.</p></article>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p><strong>Still to confirm:</strong> can the spec author accept the implementation alone, and should a fresh agent check it first? The pilot proposal is author acceptance with CI and hands-on evidence, plus an optional advisory agent check for risky or unclear changes.</p>
+  <p><a href="agentic-sdlc-harness-plan.md">Written harness plan</a> · <a href="agentic-sdlc-harness.md">Workshop brief</a> · <a href="../../README.md">Starter repository setup</a></p>
+</div></footer>
+<script>
+  const stages = [...document.querySelectorAll('#workflow details')];
+  const stageLinks = [...document.querySelectorAll('.steps a')];
+  function showLinkedStage() {
+    const stage = stages.find((item) => location.hash === `#${item.id}`);
+    if (stage) stage.open = true;
+    stageLinks.forEach((link) => {
+      if (stage && link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  stageLinks.forEach((link) => link.addEventListener('click', () => {
+    stages.find((stage) => link.hash === `#${stage.id}`).open = true;
+  }));
+  window.addEventListener('hashchange', showLinkedStage);
+  showLinkedStage();
+  document.getElementById('expand').addEventListener('click', () => stages.forEach((stage) => { stage.open = true; }));
+  document.getElementById('collapse').addEventListener('click', () => stages.forEach((stage) => { stage.open = false; }));
+  document.getElementById('stage-controls').hidden = false;
+
+  const examples = {
+    draft: ['blocked', 'Wait · specification gate', 'An independent human reviews the queued draft. Merge the separate approval PR before breaking the feature into tasks.'],
+    'no-design': ['blocked', 'Wait · design gate', 'The agent links its design and scenario-to-check mapping. The spec author must explicitly authorize the reviewed design revision before implementation starts.'],
+    ready: ['proceed', 'Proceed · implementation can start', 'The agent can build and test the agreed dashboard behavior. It must pause if the work needs a decision outside the authorized design.'],
+    'missing-ci': ['blocked', 'Wait · acceptance packet incomplete', 'The agent restores the missing scenario check and reruns CI on the current PR head. A working demo doesn’t replace the missing result.'],
+    defect: ['blocked', 'Wait · acceptance failed', 'Record what the author observed. The agent fixes the defect in the same PR and regenerates the evidence. The author tests and accepts the new revision.'],
+    gap: ['blocked', 'Go back · behavior needs approval', 'The agent stops and submits a separate spec amendment. Resume against the merged approved spec and recheck affected gates.'],
+    accepted: ['proceed', 'Proceed · a human can merge', 'If the spec author recorded the risk decision and accepted the tested revision, a human can merge and close the issue. No packaging, deployment, or release gate is required.']
+  };
+  const handoff = document.getElementById('handoff');
+  function updateHandoff() {
+    const [state, decision, nextAction] = examples[handoff.value];
+    document.getElementById('handoff-result').dataset.state = state;
+    document.getElementById('decision').textContent = decision;
+    document.getElementById('next-action').textContent = nextAction;
+  }
+  handoff.addEventListener('change', updateHandoff);
+  updateHandoff();
+  document.getElementById('sim-controls').hidden = false;
+</script>
+</body>
+</html>
