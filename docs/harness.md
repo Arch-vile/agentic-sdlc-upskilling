@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "copilot/claude-opus-5.5"
-  at: "2026-12-17T11:26:27+00:00"
+  by: "pi/gpt-6.2-sol"
+  at: "2026-12-17T11:39:25+00:00"
 ---
 
 # Workshop harness: run the pilot
@@ -23,6 +23,35 @@ Run Pi from the repository root with model access, authenticated Git and GitHub 
 | Acceptance · `deliver-feature` | Human-friendly demo and steps; spec author's findings, risk decisions and acceptance tied to the tested SHA. | Human merger verifies both checks and the author's acceptance on the final head, merges, and closes the issue. No human code review is required for product changes. |
 
 Use `markdown-writer` when editing Markdown. `file-bug` uses the GitHub bug form and triages against the spec. Fix a regression through design authorization, regression tests and acceptance; route ambiguous or changed behavior through an independently approved amendment. Defects found during acceptance stay in the same PR and invalidate acceptance of the old head. Keep recurring problems as follow-up tests or harness improvements.
+
+## How a new spec moves from issue to approval
+
+Start with a merged, owner-approved vision. Open **one GitHub feature issue** using the **Pilot feature** template. The issue tracks the outcome, human spec author, next action and evidence. The two pull requests (PRs) change files in Git. Link each PR from the issue and link back to the issue from each PR without closing it.
+
+```mermaid
+flowchart TD
+    issue["Open a GitHub feature issue"] --> draft["write-spec: draft in spec-drafts/"]
+    draft --> submit["PR 1: submit and merge the draft"]
+    submit --> queue["Pending review on the default branch"]
+    queue --> review{"Independent human reviews the queued draft"}
+    review -->|Requests changes| draft
+    review -->|Skips| pending["Leave the draft pending"]
+    review -->|Approves the reviewed revision| approval["PR 2: move the draft to spec/ and record verification"]
+    approval --> merge["Approver signs off on the exact PR head; checks pass; human merges"]
+    merge --> design["Link the merged spec revision in the issue; start design"]
+```
+
+| Handoff | What happens in Git | What to record on the feature issue |
+| --- | --- | --- |
+| **PR 1: Submit spec draft** · `write-spec` | Write `spec-drafts/<feature>/spec.md`. Merging `Submit spec draft: <title>` puts the draft on the default branch, **pending review**. It does not change `spec/`. | Link the submission PR. After merge, name the independent reviewer and the next action. |
+| **Review the queued draft** · `review-spec` | A teammate who did not author or substantively edit the draft reviews it on the remote default branch. For requested changes, submit the revision through another submission PR and review it again after merge. If the reviewer skips it or none is available, it stays pending. | Record the review outcome and who acts next. Do not mark the spec gate passed. |
+| **PR 2: Approve spec** · `review-spec` | `Approve spec: <title>` moves the draft to `spec/<feature>/spec.md` and records the human verification without rewriting behavior. The reviewer signs off on the exact approval PR head; see the steps below. **Only the merge makes the spec governing.** | Link the approval PR. After merge, record the spec gate as passed with the approved spec permalink and revision, and hand off to `plan-feature`. |
+
+**Keep the issue open.** Neither spec PR completes the feature. After PR 2 merges, design and task planning can begin; implementation still requires the spec author's explicit design authorization. A human closes the issue after the accepted implementation PR merges.
+
+**Amending an existing spec?** Copy it to the matching path under `spec-drafts/` and use the same two-PR flow. The previous spec in `spec/` remains in force until the amendment's approval PR merges.
+
+See the [visual walkthrough in the HTML field guide](workshops/agentic-sdlc-harness-map.html#spec-flow).
 
 ## Evidence conventions
 

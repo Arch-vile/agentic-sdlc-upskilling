@@ -1,7 +1,7 @@
 ---
 generated:
   by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T11:24:19+00:00"
+  at: "2026-12-17T11:39:25+00:00"
 verified: []
 ---
 
@@ -10,6 +10,16 @@ verified: []
 This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
 
 Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-17: Visual guide to spec approval
+
+**What:** Added a process diagram and issue handoff table to the operating guide, plus a matching flow and examples in the HTML field guide.
+
+**Why:** The team needed to distinguish the tracking issue, the draft submission PR, and the approval PR.
+
+**Effect on how we work:** No gate changes. Keep the issue open across both spec PRs and start design only once the approval PR merges.
+
+**Files:** `README.md`, `docs/harness.md`, `docs/workshops/agentic-sdlc-harness-map.html`, `HARNESS-CHANGELOG.md`
 
 ## 2026-12-17: Default placement for feature spec drafts
 

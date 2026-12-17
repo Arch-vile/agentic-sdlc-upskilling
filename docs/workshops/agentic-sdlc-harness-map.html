@@ -40,6 +40,11 @@
   summary { padding:.85rem 1rem; cursor:pointer; font-weight:750; font-size:1.1rem; }
   details[open] summary { border-bottom:1px solid var(--line); }
   .detail { padding:1rem; }
+  .spec-flow { max-width:50rem; margin:1rem 0; padding:0; list-style:none; }
+  .spec-flow li { margin:0; }
+  .spec-flow li + li::before { content:"↓" / ""; display:block; margin-inline-start:1rem; color:var(--accent); font-weight:750; }
+  .spec-flow h3 { margin-bottom:.2rem; }
+  .spec-flow .gate { margin-top:.65rem; padding:.45rem .65rem; }
   .stage-notes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; margin:0; }
   dt { font-weight:750; }
   dd { margin:0; }
@@ -75,7 +80,7 @@
     <h1>From idea to working change</h1>
     <p class="intro">Humans decide what to build and whether it works. Agents build and test locally. CI reports what passed for PR acceptance. Packaging, publishing, and deployment are out of scope.</p>
     <p><strong>Pilot workflow:</strong> explore the stages below, then follow the <a href="../harness.md">operating guide</a> to configure and run the checks in this repository. This page does not display live gate status.</p>
-    <nav class="quick" aria-label="On this page"><a href="#start">Start here</a><a href="#workflow">Workflow</a><a href="#try-it">Try a handoff</a><a href="#acceptance">Acceptance packet</a><a href="#feedback">Bugs and feedback</a><a href="#skills">Skills</a></nav>
+    <nav class="quick" aria-label="On this page"><a href="#start">Start here</a><a href="#spec-flow">Spec approval flow</a><a href="#workflow">Workflow</a><a href="#try-it">Try a handoff</a><a href="#acceptance">Acceptance packet</a><a href="#feedback">Bugs and feedback</a><a href="#skills">Skills</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -86,6 +91,35 @@
       <article class="card"><h3>2. Open the feature issue</h3><p>The GitHub issue is your starting point for active work. Look for its current stage, next action, and links to the spec, design, tasks, and PR. For a new idea, open an issue with the outcome you want and who will own the spec.</p></article>
       <article class="card"><h3>3. Find the decision you owe</h3><p>Follow the issue’s evidence links. An independent teammate approves the spec. The spec author checks the design and tries the finished change. An agent can prepare evidence, but can’t approve on your behalf.</p></article>
     </div>
+  </section>
+
+  <section id="spec-flow" aria-labelledby="spec-flow-heading">
+    <h2 id="spec-flow-heading">One feature issue, two spec pull requests</h2>
+    <p>The GitHub issue tracks the work and who acts next. The pull requests (PRs) change files in Git. Link each PR from the issue and link back from each PR without closing the issue.</p>
+    <ol class="spec-flow" role="list" aria-label="Spec approval process">
+      <li><div class="card">
+        <h3>1 · Open a GitHub feature issue</h3>
+        <p>Once the owner-approved vision has merged, use the <strong>Pilot feature</strong> template. Record the outcome, scope, and human spec author.</p>
+      </div></li>
+      <li><div class="card" id="submit-draft">
+        <h3>2 · PR 1: Submit the draft</h3>
+        <p>Use <code>write-spec</code> to write <code>spec-drafts/&lt;feature&gt;/spec.md</code> and open <code>Submit spec draft: &lt;title&gt;</code>. A human merges it to put the draft in the shared queue on the default branch. <strong>Queued means pending review, not approved.</strong></p>
+      </div></li>
+      <li><div class="card">
+        <h3>3 · An independent teammate reviews the queued draft</h3>
+        <p>Use <code>review-spec</code> with a human who did not author or substantively edit the draft. The reviewer can approve the reviewed revision, request changes, or skip it.</p>
+        <p class="gate blocked"><strong>Changes requested?</strong> Record the next action on the issue, then <a href="#submit-draft">return to draft submission</a> and review the revised draft after it merges. If skipped or no reviewer is available, the draft stays pending.</p>
+      </div></li>
+      <li><div class="card">
+        <h3>4 · PR 2: Publish the approval</h3>
+        <p><code>Approve spec: &lt;title&gt;</code> moves the draft into <code>spec/</code> and records the human verification without rewriting behavior. The reviewer comments <code>Approve spec: &lt;full approval PR head SHA&gt;</code> on this PR. A maintainer reruns <strong>Approved spec protection</strong> after the comment so the check can see the sign-off.</p>
+      </div></li>
+      <li><div class="card">
+        <h3>5 · Merge the approval PR, then start design</h3>
+        <p>After the checks pass and a human merges PR 2, the spec governs the work. Link its exact revision on the feature issue, mark the spec gate passed, and hand off to <code>plan-feature</code>. Implementation still needs explicit design authorization. The issue stays open until the accepted implementation merges.</p>
+      </div></li>
+    </ol>
+    <p><strong>Amendments use the same flow.</strong> The existing spec stays in force until the amendment’s approval PR merges. See the <a href="../harness.md#how-a-new-spec-moves-from-issue-to-approval">written walkthrough</a> for what to record at each handoff.</p>
   </section>
 
   <section id="workflow" aria-labelledby="workflow-heading">
@@ -113,7 +147,7 @@
     <details id="spec">
       <summary>02 · Intake and specification</summary>
       <div class="detail"><dl class="stage-notes">
-        <div><dt>Agent delivers</dt><dd>A feature issue with the outcome, scope, and human spec author; a focused draft in <code>spec-drafts/</code> with observable scenarios; a submission PR and, after review, a separate approval PR.</dd></div>
+        <div><dt>Agent delivers</dt><dd>A feature issue with the outcome, scope, and human spec author; a focused draft in <code>spec-drafts/</code> with observable scenarios; a submission PR and, after review, a separate approval PR. See the <a href="#spec-flow">two-PR flow</a>.</dd></div>
         <div class="gate"><dt>Gate · Independent human reviewer</dt><dd>Merging the submission only queues the draft. A teammate who didn’t author it approves the exact reviewed revision, recorded in <code>verified</code>. The approval PR must land in <code>spec/</code> before it governs the work.</dd></div>
         <div><dt>If blocked</dt><dd>Resolve unclear behavior, split broad features, or resubmit the revision. No task breakdown from a pending draft.</dd></div>
       </dl></div>
@@ -157,8 +191,10 @@
       <div id="sim-controls" hidden>
         <label for="handoff">What happened?</label>
         <select id="handoff">
-          <option value="draft">The spec draft submission merged</option>
-          <option value="no-design">The spec is approved, but the design isn’t authorized</option>
+          <option value="draft">PR 1 merged: the draft is queued</option>
+          <option value="revise">The draft reviewer requested changes</option>
+          <option value="approval-open">PR 2 is signed off but hasn’t merged</option>
+          <option value="no-design">PR 2 merged, but the design isn’t authorized</option>
           <option value="ready">The author authorized the linked design</option>
           <option value="missing-ci">The demo is ready, but a scenario has no CI result</option>
           <option value="defect">The author found a defect during hands-on testing</option>
@@ -239,6 +275,8 @@
 
   const examples = {
     draft: ['blocked', 'Wait · specification gate', 'An independent human reviews the queued draft. Merge the separate approval PR before breaking the feature into tasks.'],
+    revise: ['blocked', 'Go back · revise the draft', 'The spec author addresses the findings and submits the revision. Ask the independent reviewer to review it after the revised submission merges.'],
+    'approval-open': ['blocked', 'Wait · approval PR still open', 'A maintainer reruns Approved spec protection after the sign-off comment. A human can merge once the required checks pass. Only then can design and task planning start.'],
     'no-design': ['blocked', 'Wait · design gate', 'The agent links its design and scenario-to-check mapping. The spec author must explicitly authorize the reviewed design revision before implementation starts.'],
     ready: ['proceed', 'Proceed · implementation can start', 'The agent can build and test the agreed dashboard behavior. It must pause if the work needs a decision outside the authorized design.'],
     'missing-ci': ['blocked', 'Wait · acceptance packet incomplete', 'The agent restores the missing scenario check and reruns CI on the current PR head. A working demo doesn’t replace the missing result.'],

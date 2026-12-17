@@ -1,7 +1,7 @@
 ---
 generated:
   by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T11:05:16+00:00"
+  at: "2026-12-17T11:35:31+00:00"
 ---
 
 # Agentic SDLC Upskilling
@@ -9,6 +9,12 @@ generated:
 This repository uses the Futu Agentic SDLC Starter to practice specifying, building, and reviewing changes with coding agents. The workshop harness covers vision, specification, design, implementation and hands-on acceptance. See the [pilot operating guide](docs/harness.md) for what agents and humans do, how to enable merge checks in GitHub, and how to trial the status dashboard in this repository.
 
 Using Claude Code, GitHub Copilot, or another client? Follow the [shared agent workflow](docs/agent-workflow.md). The same skills work as Markdown instructions even when your client has no skill command.
+
+## How a new spec gets approved
+
+**One GitHub feature issue, two spec pull requests.** Keep the issue open to track who acts next and link the evidence. The first PR queues the draft in `spec-drafts/`; the second records independent human approval and moves the draft into `spec/`. Only merging the second PR makes the spec govern the work.
+
+See the [process diagram and handoffs](docs/harness.md#how-a-new-spec-moves-from-issue-to-approval) or open the [HTML field guide](docs/workshops/agentic-sdlc-harness-map.html#spec-flow) in a browser.
 
 ## Get started with Pi
 
