@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T11:35:31+00:00"
+  by: "copilot-sdk/unknown-model"
+  at: "2026-12-17T13:58:44+02:00"
 ---
 
 # Agentic SDLC Upskilling
@@ -9,6 +9,16 @@ generated:
 This repository uses the Futu Agentic SDLC Starter to practice specifying, building, and reviewing changes with coding agents. The workshop harness covers vision, specification, design, implementation and hands-on acceptance. See the [pilot operating guide](docs/harness.md) for what agents and humans do, how to enable merge checks in GitHub, and how to trial the status dashboard in this repository.
 
 Using Claude Code, GitHub Copilot, or another client? Follow the [shared agent workflow](docs/agent-workflow.md). The same skills work as Markdown instructions even when your client has no skill command.
+
+## Run the web app locally
+
+Prerequisite: [Node.js 24 LTS](https://nodejs.org/) with npm.
+
+1. Run `npm ci` from the repository root.
+2. Run `npm run dev`.
+3. Open <http://localhost:8000> in a browser. The page shows `Hello, world!`; no sign-in is needed.
+
+Port 8000 is fixed: if it is busy, the command fails instead of picking another port. Set the `PORT` environment variable to use a different one. Run the browser check with `npx playwright install chromium` once, then `npm run test:scenarios`.
 
 ## How a new spec gets approved
 

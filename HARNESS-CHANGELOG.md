@@ -1,7 +1,7 @@
 ---
 generated:
-  by: "pi/gpt-6.2-sol"
-  at: "2026-12-17T11:39:25+00:00"
+  by: "copilot-sdk/unknown-model"
+  at: "2026-12-17T13:58:44+02:00"
 verified: []
 ---
 
@@ -10,6 +10,16 @@ verified: []
 This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
 
 Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-17: Node and Chromium setup for scenario checks
+
+**What:** The "Spec scenarios" workflow now sets up Node.js 24, runs `npm ci` and installs Chromium before recording scenario results. The steps run only when `package.json` exists.
+
+**Why:** The first web app scenario is checked with a Playwright browser test, which needs Node and a browser on the runner. The change was authorized by the spec author on [issue #9](https://github.com/Arch-vile/agentic-sdlc-upskilling/issues/9).
+
+**Effect on how we work:** Harness, docs and spec-only changes without a `package.json` run as before. Product PRs get a longer scenario job because of the dependency and browser install. Workflow permissions stay `contents: read` with no secrets.
+
+**Files:** `.github/workflows/scenario-checks.yml`, `HARNESS-CHANGELOG.md`
 
 ## 2026-12-17: Visual guide to spec approval
 
