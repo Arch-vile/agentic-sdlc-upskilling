@@ -1,0 +1,38 @@
+name: Pilot feature
+description: Track one small outcome through spec, design, implementation, and acceptance.
+title: "Feature: "
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome and scope
+      description: Who benefits, what changes, and what is out of scope?
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Human spec author
+      description: GitHub login of the person who will authorize design and accept the result.
+    validations:
+      required: true
+  - type: input
+    id: vision
+    attributes:
+      label: Approved vision evidence
+      description: Link the approved revision and merged vision PR.
+  - type: textarea
+    id: tracking
+    attributes:
+      label: Workflow tracking
+      value: |
+        **Stage:** Intake / specification
+        **State:** Blocked
+        **Next action / owner:** Verify the approved vision, then submit the draft / spec author
+
+        - Draft submission PR:
+        - Spec approval PR and approved revision:
+        - Design and ADR revision(s):
+        - Implementation PR:
+
+        Add tasks only after spec approval. Record each gate as a comment with its evidence link, revision, and decision-maker/date when required.

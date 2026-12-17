@@ -3,13 +3,15 @@ name: review-spec
 description: "Review submitted specs one at a time and publish independent human approvals through a pull request. Use when asked to review, check, approve or verify specs."
 generated:
   by: "pi/gpt-6.2-sol"
-  at: "2026-12-16T12:47:25+00:00"
+  at: "2026-12-17T10:56:40+00:00"
 verified: []
 ---
 
 # Review and approve specs
 
 Drafts under `spec-drafts/` on the remote default branch are pending review. A human who did not author the draft must explicitly approve the reviewed revision. An agent review tells that human what to fix or decide first; it never replaces their approval, even in a fresh session.
+
+For pilot product work, check the feature issue and merged owner-approved vision using [run-harness](../run-harness/SKILL.md). Record the approval PR and governing revision in the issue once merged; do not mark the specification gate passed earlier.
 
 ## List pending drafts
 
@@ -19,7 +21,7 @@ Ask which draft to go through first. For the selected draft, identify its human 
 
 ## Review the draft
 
-Whoever wrote or edited the draft in this session shares the writer's assumptions. In that case, delegate the review to a subagent (Claude Code: the Agent tool; Pi: the `subagent` tool). Pass only the draft path and this skill's path, and tell it to follow [Check](#check) and [Report](#report) only. Do not pass your own conclusions or the conversation's reasoning.
+Whoever wrote or edited the draft in this session shares the writer's assumptions. In that case, delegate the review to a subagent (Claude Code: the Agent tool; Pi: the `sdlc-reviewer` via `subagent` with `agentScope: project`). Use a worktree at the reviewed default-branch revision so the reviewer can actually read the queued draft. Pass only the draft path and this skill's path, and tell it to follow [Check](#check) and [Report](#report) only. Do not pass your own conclusions or the conversation's reasoning.
 
 ### Check
 
@@ -61,8 +63,8 @@ Show the findings to the human and ask them to choose one:
 Get explicit approval in the human reviewer's own words for the exact revision reviewed. Confirm their `human:<id>` and that they did not author or substantively edit the draft. An agent review, a passing check, the draft submission merge, or silence is not approval. If there is no independent approver, leave the draft pending. Then:
 
 1. Refresh the remote default branch. If the draft, its supporting files, or relevant approved specs changed since review, review the changes and obtain fresh approval before proceeding. Start a dedicated approval branch from the refreshed default branch, such as `spec/<path>`. If an approval PR is already open for this draft, report it rather than opening a duplicate.
-2. Record the human check in `verified`: `by: human:<id>` and the time they confirmed, no earlier than `generated.at`. For an amendment, the new check replaces the earlier one. Preserve the draft's `generated` metadata; approval does not rewrite the spec.
-3. Move the selected draft and its supporting files to the corresponding paths under `spec/`, replacing the approved spec for an amendment. Leave child drafts and unrelated files alone. Repair relative links broken by the move without altering the approved behaviour. Run host checks and commit only these changes as `Approve spec: <title>`.
-4. Inspect the PR diff, push the branch, and open a pull request to the default branch titled `Approve spec: <title>`. Include the submission PR if known, the reviewed default-branch commit, the approver, and the disposition of review findings. Never push to the default branch or merge the PR yourself. If publishing fails, report what remains local rather than claiming the approval was published.
+2. Record the human check as one entry in `verified`: `by: "human:<GitHub-login>"` and `at: "<RFC 3339 timestamp>"` with an explicit UTC offset and no earlier than `generated.at`. Replace any earlier entry. Preserve all other bytes of the draft; approval does not rewrite it.
+3. Use exactly `spec/<path>` as the branch name. Move the selected draft and its supporting files unchanged to the corresponding paths under `spec/`, replacing the approved spec for an amendment. Leave child drafts and unrelated files alone. Resolve broken links or support-file changes in a new draft submission before approval; the CI exemption only permits the move and verification entry. Run host checks and commit only these changes as `Approve spec: <title>`.
+4. Inspect the PR diff, push the branch to the same repository, and open a pull request to the default branch titled `Approve spec: <title>`. Include the submission PR if known, the reviewed default-branch commit, the human spec author(s), the independent approver, the disposition of review findings, and the feature issue without closing it. Ask the independent approver to inspect the move and post the exact line `Approve spec: <full approval PR head SHA>` in their own GitHub comment. Have a maintainer re-run the approved-spec workflow after the comment so CI picks up the decision. Never post that comment on their behalf, push to the default branch, or merge the PR yourself. If publishing fails, report what remains local rather than claiming the approval was published.
 
 Return the approval PR link. Until it merges, the draft is still pending and any previous approved spec remains in force. Only after merge does the new or amended spec govern implementation.

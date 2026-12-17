@@ -1,21 +1,23 @@
 ---
 generated:
   by: "pi/gpt-6.2-sol"
-  at: "2026-12-16T12:47:25+00:00"
+  at: "2026-12-17T11:05:16+00:00"
 ---
 
 # Agentic SDLC Upskilling
 
-This repository uses the Futu Agentic SDLC Starter to practice specifying, building, and reviewing changes with coding agents. The starter provides building blocks, not a fully wired workflow.
+This repository uses the Futu Agentic SDLC Starter to practice specifying, building, and reviewing changes with coding agents. The workshop harness covers vision, specification, design, implementation and hands-on acceptance. See the [pilot operating guide](docs/harness.md) for what agents and humans do, how to enable merge checks in GitHub, and how to trial the status dashboard in this repository.
+
+Using Claude Code, GitHub Copilot, or another client? Follow the [shared agent workflow](docs/agent-workflow.md). The same skills work as Markdown instructions even when your client has no skill command.
 
 ## Get started with Pi
 
-1. Run `pi` from the repository root on your host, with access to a model. Review the project extension before trusting the project if Pi asks.
-2. **Submit a draft.** The author uses `/skill:write-spec` to write a new spec or amendment under `spec-drafts/` and publish a submission PR. Merging this PR puts the draft in the shared **pending review** queue; it does not change `spec/` or approve the draft.
-3. **Review and approve.** A teammate who did not author the draft uses `/skill:review-spec` to pick it from the default branch's queue. The agent reports findings; the human requests changes, approves the reviewed revision, or skips it. If changes are requested, the author submits a revised draft for another review.
-4. **Merge the approval.** The approval PR records the independent human's sign-off in `verified` and moves the draft into `spec/`. Only after that PR is merged does the new or amended spec govern implementation.
+1. Run `pi` from the repository root on your host with model access and authenticated GitHub CLI access. Review the project extension before trusting the project if Pi asks.
+2. Run `/skill:run-harness` with a rough idea or an existing feature issue. For the dashboard, begin with `/skill:write-vision` and get the project owner's approval on a dedicated PR.
+3. After the vision lands, use `/skill:write-spec` and `/skill:review-spec` for the two-PR draft submission and independent approval workflow. Only the merged approval PR changes the governing spec.
+4. Use `/skill:plan-feature` to request authorization for a concrete design, then `/skill:deliver-feature` to implement and produce the evidence for the spec author to accept. Use `/skill:file-bug` to report and triage defects.
 
-Pi discovers these skills and `/skill:markdown-writer` in [`.agents/skills/`](.agents/skills/).
+Pi discovers these skills and `/skill:markdown-writer` in [`.agents/skills/`](.agents/skills/). Locally check the harness with `python3 -B -m unittest discover -s scripts -p test_sdlc.py`.
 
 Every change to the harness (instructions, skills, agents, extensions, scripts and hooks) gets an entry in [`HARNESS-CHANGELOG.md`](HARNESS-CHANGELOG.md) in the same change, so we can present the changes to the team.
 

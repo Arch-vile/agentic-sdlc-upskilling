@@ -1,0 +1,69 @@
+name: Approved spec protection
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  statuses: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  guard:
+    if: github.event.pull_request.base.ref == github.event.repository.default_branch
+    name: Verify approved spec diff
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Mark exact PR head pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f state=pending -f context=harness/approved-spec \
+            -f "target_url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      # pull_request_target is privileged: execute only base code. The PR ref is
+      # fetched as Git data for inspection and must never be checked out here.
+      - name: Fetch trusted base and inspectable PR objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.extraHeader=Authorization: Basic $auth" fetch --no-tags origin \
+            "$BASE_SHA:refs/sdlc/base" "refs/pull/$PR_NUMBER/head:refs/sdlc/head"
+          test "$(git rev-parse refs/sdlc/head)" = "$HEAD_SHA"
+          git checkout --detach "$BASE_SHA"
+      - name: Check approved specs
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          comments="$RUNNER_TEMP/sdlc-comments.json"
+          printf '[]\n' > "$comments"
+          if [[ "$HEAD_BRANCH" == spec/* ]]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" | jq -s 'add // []' > "$comments"
+          fi
+          python3 scripts/sdlc_spec_guard.py "$BASE_SHA" "$HEAD_SHA" --event "$GITHUB_EVENT_PATH" --comments "$comments"
+      - name: Publish result to exact PR head
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GUARD_OUTCOME: ${{ steps.guard.outcome }}
+        run: |
+          state=failure
+          if [[ "$GUARD_OUTCOME" == success ]]; then state=success; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f "state=$state" -f context=harness/approved-spec \
+            -f "target_url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

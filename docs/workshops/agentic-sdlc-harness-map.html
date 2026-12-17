@@ -74,7 +74,7 @@
     <p class="eyebrow">Agentic SDLC · Workshop pilot</p>
     <h1>From idea to working change</h1>
     <p class="intro">Humans decide what to build and whether it works. Agents build and test locally. CI reports what passed for PR acceptance. Packaging, publishing, and deployment are out of scope.</p>
-    <p><strong>Proposed workflow:</strong> this is a guide to the workshop design, not proof that its gates are configured in your project. See the <a href="agentic-sdlc-harness-plan.md">written harness plan</a> for the scope and open decisions.</p>
+    <p><strong>Pilot workflow:</strong> explore the stages below, then follow the <a href="../harness.md">operating guide</a> to configure and run the checks in this repository. This page does not display live gate status.</p>
     <nav class="quick" aria-label="On this page"><a href="#start">Start here</a><a href="#workflow">Workflow</a><a href="#try-it">Try a handoff</a><a href="#acceptance">Acceptance packet</a><a href="#feedback">Bugs and feedback</a><a href="#skills">Skills</a></nav>
   </div>
 </header>
@@ -203,17 +203,18 @@
         <li><code>review-spec</code>: check readiness and guide an independent human through approval.</li>
         <li><code>markdown-writer</code>: maintain authorship and human verification metadata in Markdown.</li>
       </ul></article>
-      <article class="card"><h3>Proposed for the pilot</h3><ul>
+      <article class="card"><h3>Workshop pilot skills</h3><ul>
+        <li><code>run-harness</code>: verify evidence and route to the next handoff.</li>
         <li><code>write-vision</code>: draft the vision and hand it to the owner.</li>
         <li><code>plan-feature</code>: check spec approval and prepare design, tasks, and authorization handoff.</li>
-        <li><code>deliver-feature</code>: verify gates, implement, assemble evidence, and write the release note.</li>
+        <li><code>deliver-feature</code>: verify gates, implement, and assemble acceptance evidence.</li>
       </ul></article>
-      <article class="card"><h3>Start with a template</h3><p>Use a bug issue template first. Promote it to a <code>file-bug</code> skill if the template proves useful enough to automate.</p></article>
+      <article class="card"><h3>Bugs</h3><p>Use <code>file-bug</code> with the GitHub bug form to report reproducible defects and route them to regression fixes or spec amendments.</p></article>
     </div>
   </section>
 </main>
 <footer><div class="wrap">
-  <p><strong>Still to confirm:</strong> can the spec author accept the implementation alone, and should a fresh agent check it first? The pilot proposal is author acceptance with CI and hands-on evidence, plus an optional advisory agent check for risky or unclear changes.</p>
+  <p><strong>Pilot defaults:</strong> the spec author accepts implementation with CI and hands-on evidence. A fresh agent check is optional and advisory for risky or unclear changes.</p>
   <p><a href="agentic-sdlc-harness-plan.md">Written harness plan</a> · <a href="agentic-sdlc-harness.md">Workshop brief</a> · <a href="../../README.md">Starter repository setup</a></p>
 </div></footer>
 <script>

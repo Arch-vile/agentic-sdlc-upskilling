@@ -1,0 +1,33 @@
+name: Scenario evidence
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  scenarios:
+    name: Spec scenarios
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch and check out the exact PR head
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git init -q
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.extraHeader=Authorization: Basic $auth" fetch --no-tags origin \
+            "$BASE_SHA:refs/sdlc/base" "refs/pull/$PR_NUMBER/head:refs/sdlc/head"
+          test "$(git rev-parse refs/sdlc/head)" = "$HEAD_SHA"
+          git checkout --detach "$HEAD_SHA"
+      - name: Test harness tooling
+        run: python3 -B -m unittest discover -s scripts -p test_sdlc.py
+      - name: Record PR-head scenario results
+        run: python3 -B scripts/sdlc_scenarios.py --event "$GITHUB_EVENT_PATH"

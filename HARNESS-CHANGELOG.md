@@ -1,7 +1,7 @@
 ---
 generated:
   by: "pi/gpt-6.2-sol"
-  at: "2026-12-16T12:47:25+00:00"
+  at: "2026-12-17T11:05:16+00:00"
 verified: []
 ---
 
@@ -10,6 +10,26 @@ verified: []
 This log records every change to the harness: the instructions, skills, agents, extensions, scripts and hooks that shape how we work with coding agents. It exists so we can present the changes and the reasons behind them to the whole team. Feature specs under `spec/` and `spec-drafts/` are not harness changes.
 
 Add an entry in the same change that modifies the harness. Newest entries go first. Each entry says what changed, why, what it means for the way we work, and which files it touches.
+
+## 2026-12-17: Shared workflow for Pi, Claude Code and Copilot
+
+**What:** Added a client-neutral skill guide and short discovery instructions for Claude Code and GitHub Copilot. Scenario CI treats the instruction files as harness changes, not product changes.
+
+**Why:** Agents need the same workflow even when they do not expose Pi's `/skill:` commands or its subagent tool.
+
+**Effect on how we work:** Use the shared skills directly in any client, with the same evidence, stop rules, and human decisions.
+
+**Files:** `docs/agent-workflow.md`, `.claude/rules/workshop-harness.md`, `.github/copilot-instructions.md`, `scripts/sdlc_scenarios.py`, `scripts/test_sdlc.py`, `docs/harness.md`, `README.md`, `HARNESS-CHANGELOG.md`
+
+## 2026-12-17: Workshop pilot from vision to acceptance
+
+**What:** Added stage-routing, vision, planning, delivery and bug skills; a read-only pilot reviewer; feature, bug and PR templates; per-scenario CI evidence and approved-spec protection; and the pilot operating guide and local tests. Updated the existing spec skills to link the issue handoff and validate dedicated approval PRs.
+
+**Why:** The starter stopped after spec approval. The workshop pilot needs a concrete path to a working change that humans can accept without reading implementation code.
+
+**Effect on how we work:** Verify the vision, approved spec and authorized design before building. The spec author accepts the current head from demo, CI and hands-on results. An independent spec approver must post an exact-head GitHub comment for the approval exemption. A maintainer still needs to enable required checks on GitHub.
+
+**Files:** `.agents/skills/`, `.pi/agents/sdlc-reviewer.md`, `.github/`, `scripts/sdlc_spec_guard.py`, `scripts/sdlc_scenarios.py`, `scripts/test_sdlc.py`, `docs/harness.md`, `docs/workshops/agentic-sdlc-harness-map.html`, `README.md`, `HARNESS-CHANGELOG.md`
 
 ## 2026-12-16: Shared draft queue and independent approval
 

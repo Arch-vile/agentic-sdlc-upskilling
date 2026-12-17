@@ -1,0 +1,42 @@
+name: Pilot bug
+description: Report reproducible behavior for spec triage and verification.
+title: "Bug: "
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Explain what should happen and what you observed. Link the approved scenario or rule if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include starting state, test data (redacted), and frequency.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment and affected revision
+      description: OS, browser/runtime, branch/commit or version; state what is unknown.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and related links
+      description: Redacted screenshots/logs and the implementation PR or original feature issue.
+  - type: textarea
+    id: tracking
+    attributes:
+      label: Triage and next action
+      value: |
+        **Stage:** Triage
+        **State:** Blocked
+        **Next action / owner:** Compare with approved behavior / triager
+
+        - Governing spec revision and human spec author:
+        - Regression, behavior gap, or insufficient evidence:
+        - Fix/approval PR and regression check:
